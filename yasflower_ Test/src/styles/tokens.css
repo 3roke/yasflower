@@ -1,0 +1,79 @@
+/* Yasflower_ Design System Tokens — Light mode only */
+
+:root {
+  color-scheme: light;
+
+  /* Rose — primary */
+  --rose-50: #FFF4F8;
+  --rose-100: #FDE7EF;
+  --rose-200: #FACDDD;
+  --rose-300: #F4A3C0;
+  --rose-500: #E2558A;
+  --rose-600: #C92F68;
+  --rose-700: #A92456;
+
+  /* Leaf — secondary / contrast */
+  --leaf-50: #F2F8F4;
+  --leaf-100: #E5F2EA;
+  --leaf-300: #A9D3BA;
+  --leaf-600: #2E7A5A;
+  --leaf-700: #1F5C45;
+  --leaf-800: #174634;
+
+  /* Neutrals (plum-tinted) */
+  --bg: #FFFFFF;
+  --surface: #FFF9FA;
+  --surface-2: #F8EFF2;
+  --border: #EFE0E5;
+  --border-strong: #DCC5CE;
+  --text: #2D1822;
+  --text-2: #6E5A63;
+  --text-3: #806B74;
+
+  /* Semantic */
+  --success: var(--leaf-700);
+  --success-bg: var(--leaf-100);
+  --warning: #8A5A00;
+  --warning-bg: #FFF3D6;
+  --danger: #B42318;
+  --danger-hover: #911B12;
+  --danger-bg: #FDECEA;
+  --star: #E8A317;
+  --overlay: rgba(45, 24, 34, 0.42);
+
+  /* Radii — round and soft */
+  --r-pill: 999px;
+  --r-xs: 10px;
+  --r-input: 16px;
+  --r-textarea: 20px;
+  --r-card: 24px;
+  --r-lg: 32px;
+  --r-arch: 999px 999px 24px 24px;
+
+  /* Elevation — neutral and soft, never coloured */
+  --sh-0: none;
+  --sh-1: 0 4px 16px rgba(45, 24, 34, 0.06);
+  --sh-2: 0 16px 40px -12px rgba(45, 24, 34, 0.16);
+  --sh-3: 0 24px 64px -16px rgba(45, 24, 34, 0.24);
+
+  /* Layout */
+  --container-max: 1320px;
+
+  /* Z-index */
+  --z-header: 30;
+  --z-bottom-nav: 30;
+  --z-sticky-bar: 35;
+  --z-popover: 40;
+  --z-overlay: 50;
+  --z-modal: 60;
+  --z-toast: 70;
+
+  /* Motion */
+  --dur-1: 120ms;
+  --dur-2: 220ms;
+  --dur-3: 360ms;
+  --dur-4: 600ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+}

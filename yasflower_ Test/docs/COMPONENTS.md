@@ -1,0 +1,67 @@
+# Component Registry — Yasflower_
+
+> **Consistency Contract (`DESIGN_SYSTEM.md` §6)**
+> 1. Every repeated UI element exists **once** as a shared component. Pages compose; they never restyle.
+> 2. Search this file **before** creating any new component.
+> 3. Register every new component here (name, path, variants, where used).
+> 4. Express differences through declared `variant` / `size` props only — never page-level CSS overrides or copy-paste forks.
+> 5. Fix visual bugs in the shared component or token, never on a single page.
+
+## Canonical Shared Components
+
+| Component | Planned Path | Variants / Sizes | Used In | Status |
+|---|---|---|---|---|
+| `Button` | `src/components/ui/Button.tsx` | `primary`, `secondary`, `soft`, `outline`, `ghost`, `danger` · `sm`, `md`, `lg` + loading/success morph | Storefront & Admin | **Done — Phase 3** |
+| `IconButton` | `src/components/ui/IconButton.tsx` | `ghost`, `soft`, `surface` · `sm`, `md`, `lg` + `active` | Headers, cards, drawers | **Done — Phase 3** |
+| `Badge` | `src/components/ui/Badge.tsx` | `discount`, `leaf`, `warning`, `danger`, `neutral`, `rose` | Cards, PDP, orders, admin | **Done — Phase 3** |
+| `ColorSwatchGroup` | `src/components/ui/ColorSwatchGroup.tsx` | Single select, unavailable diagonal slash, visible colour name | `FlowerCard`, PDP, builder | **Done — Phase 3** |
+| `QuantityStepper` | `src/components/ui/QuantityStepper.tsx` | `sm`, `md` · vertical roll, min/max hint, trash-at-min | `FlowerCard`, PDP, builder, cart | **Done — Phase 3** |
+| `Sheet` | `src/components/ui/Sheet.tsx` | Native `<dialog>` · `bottom` (swipe-to-close), `start`, `end` | Filters, menu, builder summary | **Done — Phase 3** |
+| `Modal` | `src/components/ui/Modal.tsx` | Native `<dialog>` · `sm`, `md`, `lg` + `ConfirmModal` | Resets, destructive actions | **Done — Phase 3** |
+| `Toast` | `src/components/ui/Toast.tsx` | `ToastProvider`, `useToast`, `ToastCard` · `info`, `success`, `warning`, `danger` | Global feedback | **Done — Phase 3** |
+| `EmptyState` | `src/components/ui/EmptyState.tsx` | Arch illustration, sentence, 1 action | Lists, cart, search, orders | **Done — Phase 3** |
+| `Skeleton` | `src/components/ui/Skeleton.tsx` | `text`, `rect`, `circle`, `arch` + `ProductCardSkeleton` | Loading states | **Done — Phase 3** |
+| `PriceBlock` | `src/components/commerce/PriceBlock.tsx` | `sm`, `md`, `lg` · unbroken `whitespace-nowrap` number + unit, discount, free, `perStem` | Cards, PDP, cart, summary | **Done — Phase 4** |
+| `ProductCard` | `src/components/commerce/ProductCard.tsx` | `ready_bouquet`, `plush_toy`, `greeting_card` · width-fluid `grid`, `rail`, `compact` (smooth desktop hover lift/zoom/tint); hover tray, 2-photo crossfade, `>=1280px` pill expansion, desktop-hover-only wishlist + petal burst (hidden on mobile/touch) | Home, listings, search, wishlist | **Done — Phase 4** |
+| `FlowerCard` | `src/components/commerce/FlowerCard.tsx` | width-fluid `grid`, `rail` · desktop tilt, hover swatch photo/price crossfade, dedicated non-overflowing bottom `QuantityStepper` row, desktop-hover-only wishlist; clean mobile non-interactive colour summary + single 44px add button | Home, flowers listing, builder | **Done — Phase 4** |
+| `SectionHeader` | `src/components/commerce/SectionHeader.tsx` | Responsive `h2` (`17px` mobile → `28px` desktop, never `truncate`) + compact `>=44px` «مشاهده همه» ghost link/button (no eyebrow) | Homepage & sections | **Done — Phase 4 (refined)** |
+| `ProductRail` | `src/components/commerce/ProductRail.tsx` | Native scroll-snap + `.bleed-scroll-x` edge-to-edge mobile/tablet (`248px`/`264px`) + desktop `4.32` 5th-card (`>=1280px`) / `3.32` 4th-card (`1024–1279px`) peek + RTL arrows + hover-safe vertical padding | Homepage, related add-ons | **Done — Phase 4** |
+| `ProductGrid` | `src/components/commerce/ProductGrid.tsx` | `mobileMode?: "stack" \| "rail"` + `columns?: "auto" \| "sidebar"` (`auto`: 4-col `lg+`; `sidebar`: 2-col `1024–1279px`, 3-col `xl+` beside filter sidebar) + matching skeleton/empty | Listings, search, wishlist | **Done — Phase 4 (updated Phase 7)** |
+| `StoreHeader` | `src/components/layout/StoreHeader.tsx` | Pure white two-tier desktop header (zero top strip): sticky Tier 1 (`72px→64px`, rose logo, inline search bar w/ downward dropdown, account, cart pill) + scroll-away Tier 2 nav ribbon (shop + info parity & `/builder` pill) | Desktop storefront shell | **Done — Phase 5 (refined)** |
+| `MobileHeader` | `src/components/layout/MobileHeader.tsx` | Pure white sticky `64px` bar (zero top strip: tactile circular `surface` menu & search buttons, centred rose logo, compact downward search dropdown capped at `min(60dvh,420px)`) | Mobile storefront shell | **Done — Phase 5 (refined)** |
+| `MobileBottomNav` | `src/components/layout/MobileBottomNav.tsx` | Floating Botanical Dock (`rounded-[28px]`, `--sh-3`, active `rose-50` capsules w/ dot, raised white-collared `leaf-700` `ساخت دسته‌گل` medallion, direct `<Link href="/cart">` + live cart badge); auto-hides on `/builder`, `/checkout`, `/product/*`, `/admin/*`, `/dev/*` | Mobile storefront shell | **Done — Phase 5 (refined Phase 7)** |
+| `Footer` | `src/components/layout/Footer.tsx` | Compact `leaf-700` forest-green footer; white brand logo, real Bukan contact, 3 link cols / mobile native `<details>` accordions, trust seals (`اینماد`/`ساماندهی`) w/ single-row social slots (`اینستاگرام`/`تلگرام`/`واتساپ`) underneath | Storefront shell | **Done — Phase 5 (refined)** |
+| `BouquetSummary` | `src/components/commerce/BouquetSummary.tsx` | Sticky panel (desktop) / expandable bar (mobile) | Custom bouquet builder | Pending — Phase 9 |
+| `CartGroup` | `src/components/commerce/CartGroup.tsx` | Custom bouquet group with attached wrapping | Cart, checkout, order detail | Pending — Phase 10 |
+| `OrderSummary` | `src/components/commerce/OrderSummary.tsx` | Itemized totals + pending delivery fee | Cart, checkout | Pending — Phase 10 |
+| `StatusTimeline` | `src/components/commerce/StatusTimeline.tsx` | Vertical timeline + cancelled/exception states | Customer order detail, admin | Pending — Phase 11 |
+
+## Additional Shared Components (To Register As Built)
+
+- `Input` (`src/components/ui/Input.tsx`) — 48px, optional label, start/end icon, hint, error icon+message, disabled. **Done — Phase 3**
+- `Textarea` (`src/components/ui/Textarea.tsx`) — `r-textarea`, resizable, optional label, Persian char counter. **Done — Phase 3**
+- `Select` (`src/components/ui/Select.tsx`) — Branded cross-browser WAI-ARIA listbox dropdown (zero raw OS popup), 48px trigger, `r-card` menu w/ nested `r-input` `>=44px` option rows, rose-50 selected + check, rotating chevron, upward auto-flip, full keyboard nav & disabled options. **Done — Phase 3 (upgraded Phase 4)**
+- `Checkbox` (`src/components/ui/Checkbox.tsx`) — Native checkbox inside >=44px touch label row. **Done — Phase 3**
+- `RadioGroup` (`src/components/ui/RadioGroup.tsx`) — Card-style accessible radio group with description & meta. **Done — Phase 3**
+- `Chip` (`src/components/ui/Chip.tsx`) — Filter pill chip (`sm`/`md`), selected check, removable `X`. **Done — Phase 3**
+- `ConfirmModal` (`src/components/ui/Modal.tsx`) — Airy divider-free confirmation wrapper with tonal icon emblem. **Done — Phase 3**
+- `SystemStatePage` (`src/components/ui/SystemStatePage.tsx`) — Editorial arch botanical pages for `404`, `500`, `403`, and `offline` (embedded preview + full-page App Router routes). **Done — Phase 3**
+- `StoreShell` (`src/components/layout/StoreShell.tsx`) — Composes desktop/mobile headers, bottom nav, footer, menu drawer, search overlay, mini cart drawer, skip link, and global `Ctrl+K` shortcut. **Done — Phase 5**
+- `MobileMenuDrawer` (`src/components/layout/MobileMenuDrawer.tsx`) — Canonical `Sheet side="start"` mobile menu with calm `surface` brand banner, `leaf-700` `/builder` CTA, grouped shop/account/info sections (full desktop parity), and zero bottom contact box clutter. **Done — Phase 5 (refined)**
+- `DesktopHeaderSearch` & `MobileHeaderSearchDropdown` (`src/components/layout/SearchDropdown.tsx`) — Anchored downward Persian-normalized search dropdowns (replacing modal `SearchOverlay`) with occasion chips, compact `ProductCard` & flower-stem results, and `/search?q=` link. **Done — Phase 5 (refined)**
+- `SocialIcons` (`src/components/ui/icons/SocialIcons.tsx`) — Stroke-matched (`1.75`) `InstagramIcon`, `TelegramIcon`, `WhatsAppIcon` SVG primitives. **Done — Phase 5 (refined)**
+- `MiniCartDrawer` (`src/components/layout/MiniCartDrawer.tsx`) — Canonical `Sheet side="end"` powered by `useCartStore` + `calculateCartPricing`, showing standard items, `leaf-50` custom bouquet groups with attached wrapping sets, Q8 card-only block warning, availability issues, and `/cart` + `/checkout` actions. **Done — Phase 5**
+- `ComingSoonPage` (`src/components/layout/ComingSoonPage.tsx`) — Arch-framed placeholder page for future-phase storefront routes (zero dead links). **Done — Phase 5**
+- `HeroSection` (`src/components/home/HeroSection.tsx`) — Editorial hero on open `bg-surface` (boxless mobile vertical stack: centered `max-w-[232px]` gallery-matted `.arch-frame` w/ offset outline on top, centered slogan/subline/copy, stacked full-width CTAs, quiet info strip; desktop 12-col asymmetric split w/ offset `border-rose-200` arch line, `leaf-700` plaque, floating palette card & dual-path cards; `preload` + `fetchPriority="high"` per Next.js 16 docs, `.hero-arch-reveal` / `.hero-stagger-*` opt-in motion, `Flower2` fallback). **Done — Phase 6 (refined)**
+- `OccasionsSection` (`src/components/home/OccasionsSection.tsx`) — 6-occasion `.arch-frame` `3:4` showcase (`bg-bg`, zero text overlay/scrim, label below, `.bleed-scroll-x` rail on mobile/tablet → `lg:grid-cols-6`, `.occasion-tile-img` / `.occasion-tile-label` hover & focus-visible motion, `SectionHeader` → `/occasions`). **Done — Phase 6**
+- `BuilderPromoSection` (`src/components/home/BuilderPromoSection.tsx`) — The sole solid `bg-leaf-700` band on the homepage; 3 Persian numbered steps, live active `wrappingSets` swatch chips (`colorHex` dots), `/builder` CTA, and 2-card editorial stem showcase on `bg-leaf-800 border-leaf-600`. **Done — Phase 6**
+- `FeaturedBouquetsSection` (`src/components/home/HomeProductRails.tsx`) — Client homepage rail (`bg-surface`, `SectionHeader` → `/bouquets`, `ProductRail` + `ProductCard layout="rail"`, hydrated `useCartStore` + post-updater toasts). **Done — Phase 6**
+- `FeaturedFlowersSection` (`src/components/home/HomeProductRails.tsx`) — Client homepage stem rail (`bg-bg`, `SectionHeader` → `/flowers`, `ProductRail` + `FlowerCard layout="rail"` w/ live `selectedColors` state, hydrated `getActiveBouquetColorQuantities`, add/qty/remove/wishlist). **Done — Phase 6**
+- `CardsAndPlushSection` (`src/components/home/HomeProductRails.tsx`) — Client homepage rail (`bg-rose-50`, `SectionHeader` → `/gifts`, concise honest Q8 note, `ProductRail` + `ProductCard layout="rail"` w/ `occasionName` for greeting cards). **Done — Phase 6**
+- `DeliveryInfoSection` (`src/components/home/DeliveryInfoSection.tsx`) — Asymmetric 2-panel delivery spec (`lg:col-span-7` Bukan pickup + courier w/ `timeSlots` chips & `minLeadTimeHours`; `lg:col-span-5` other cities prepaid Pishtaz + post-paid Tipax COD `Badge variant="warning"` disclaimer) + `/shipping-guide` button. **Done — Phase 6**
+- `FaqSection` (`src/components/home/FaqSection.tsx`) — 12-col split (`lg:col-span-4` intro + `/faq` & `/contact` links; `lg:col-span-8` non-exclusive native `<details className="store-accordion">` cards with `<span>` inside `<summary>` + rotating `.store-accordion-chevron`, zero headings inside `<summary>`). **Done — Phase 6**
+- `Breadcrumbs` (`src/components/ui/Breadcrumbs.tsx`) — Accessible RTL `<nav><ol>` trail per Modern Web Guidance (`aria-current="page"` link on current item, bold non-color cue, decorative chevron separator). **Done — Phase 7**
+- `Pagination` (`src/components/ui/Pagination.tsx`) — Accessible RTL pill pagination with Persian digits (`>=44px` touch targets, `aria-current="page"`, prev/next, ellipsis for `>7` pages). **Done — Phase 7**
+- `CatalogListingView` & `CatalogListingSkeleton` (`src/components/commerce/CatalogListingView.tsx`) — Canonical URL-synced listing workspace powering `/bouquets`, `/flowers`, `/gifts`, `/cards`, `/plush`, `/occasions/[slug]`, and `/search` with strict type-aware filters (`src/features/catalog/filtering.ts`), collapsible `<details className="store-accordion">` filter sections (only first opens by default), dynamic RTL `RangeSlider` price filter, inline `role="switch"` boolean toggles, unified sticky mobile bar with twin Filter & Sort pills + dedicated Sort bottom sheet, borderless mobile `ProductListRow` rows (`<768px`), `ProductGrid columns="sidebar"` (`>=768px`), and `Pagination`. **Done — Phase 7 (refined)**
+- `RangeSlider` (`src/components/ui/RangeSlider.tsx`) — Horizontal RTL dual-thumb range slider (`min` at start/right, `max` at end/left), live Persian Toman readout, `44×44` touch targets, pointer capture, and full keyboard navigation (`role="slider"`). **Done — Phase 7**
+- `ProductListRow` (`src/components/commerce/ProductListRow.tsx`) — Borderless horizontal mobile listing row (`<768px`) with zero box/background, hairline `divide-y divide-border-strong` separation, `4:5` thumbnail, concise 1-line meta / static colour dots, Q4 low-stock notice (`<5`), unbroken `PriceBlock`, and single `44px` quick-add button for all 4 product types. **Done — Phase 7**

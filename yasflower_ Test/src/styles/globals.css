@@ -1,0 +1,920 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme inline {
+  /* Brand & neutral colours */
+  --color-rose-50: var(--rose-50);
+  --color-rose-100: var(--rose-100);
+  --color-rose-200: var(--rose-200);
+  --color-rose-300: var(--rose-300);
+  --color-rose-500: var(--rose-500);
+  --color-rose-600: var(--rose-600);
+  --color-rose-700: var(--rose-700);
+
+  --color-leaf-50: var(--leaf-50);
+  --color-leaf-100: var(--leaf-100);
+  --color-leaf-300: var(--leaf-300);
+  --color-leaf-600: var(--leaf-600);
+  --color-leaf-700: var(--leaf-700);
+  --color-leaf-800: var(--leaf-800);
+
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+
+  --color-success: var(--success);
+  --color-success-bg: var(--success-bg);
+  --color-warning: var(--warning);
+  --color-warning-bg: var(--warning-bg);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-bg: var(--danger-bg);
+  --color-star: var(--star);
+  --color-overlay: var(--overlay);
+
+  /* Radii */
+  --radius-pill: var(--r-pill);
+  --radius-xs: var(--r-xs);
+  --radius-input: var(--r-input);
+  --radius-textarea: var(--r-textarea);
+  --radius-card: var(--r-card);
+  --radius-lg: var(--r-lg);
+
+  /* Shadows */
+  --shadow-0: var(--sh-0);
+  --shadow-1: var(--sh-1);
+  --shadow-2: var(--sh-2);
+  --shadow-3: var(--sh-3);
+
+  /* Typography — Plus Jakarta Sans Variable comes first so Latin glyphs use it via unicode-range */
+  --font-sans: "Plus Jakarta Sans Variable", var(--font-yekan-bakh), system-ui, sans-serif;
+  --font-latin: "Plus Jakarta Sans Variable", system-ui, sans-serif;
+  --font-persian: var(--font-yekan-bakh), system-ui, sans-serif;
+
+  /* Motion */
+  --ease-out-boutique: var(--ease-out);
+  --ease-in-out-boutique: var(--ease-in-out);
+  --ease-spring-boutique: var(--ease-spring);
+  --transition-duration-fast: var(--dur-1);
+  --transition-duration-base: var(--dur-2);
+  --transition-duration-slow: var(--dur-3);
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    accent-color: var(--rose-600);
+    scrollbar-color: var(--border-strong) var(--surface);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100dvh;
+    overflow-x: clip;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background-color: var(--rose-100);
+    color: var(--text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--leaf-600);
+    outline-offset: 2px;
+  }
+
+  textarea {
+    resize: vertical;
+  }
+
+  /* Native modal <dialog> scroll containment — no body overflow locking */
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    background-color: var(--overlay);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 120ms !important;
+      transition-property: opacity, color, background-color, border-color !important;
+    }
+  }
+}
+
+@layer components {
+  .container-store {
+    width: 100%;
+    max-width: var(--container-max);
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+
+  @media (min-width: 768px) {
+    .container-store {
+      padding-inline: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .container-store {
+      padding-inline: 32px;
+    }
+  }
+
+  /* Full-bleed edge-to-edge horizontal scroll on mobile & tablet (<1024px), synced with .container-store */
+  .bleed-scroll-x {
+    margin-inline: -16px;
+    padding-inline: 16px;
+    scroll-padding-inline: 16px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .bleed-scroll-x::-webkit-scrollbar {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .bleed-scroll-x {
+      margin-inline: -24px;
+      padding-inline: 24px;
+      scroll-padding-inline: 24px;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .bleed-scroll-x {
+      margin-inline: 0;
+      padding-inline: 0;
+      scroll-padding-inline: 0;
+    }
+  }
+
+  /* Signature Yasflower_ frame — hero, occasion tiles, empty & order-success states only */
+  .arch-frame {
+    border-radius: var(--r-arch);
+    overflow: hidden;
+  }
+
+  /* Type scale — mobile base, desktop at >=1024px; never add letter-spacing to Persian */
+  .type-display {
+    font-size: 32px;
+    line-height: 1.45;
+    font-weight: 800;
+  }
+
+  .type-h1 {
+    font-size: 26px;
+    line-height: 1.5;
+    font-weight: 800;
+  }
+
+  .type-h2 {
+    font-size: 19px;
+    line-height: 1.5;
+    font-weight: 700;
+  }
+
+  .type-h3 {
+    font-size: 17px;
+    line-height: 1.6;
+    font-weight: 700;
+  }
+
+  .type-body {
+    font-size: 15px;
+    line-height: 1.9;
+    font-weight: 400;
+  }
+
+  .type-small {
+    font-size: 13px;
+    line-height: 1.8;
+    font-weight: 400;
+  }
+
+  .type-caption {
+    font-size: 12px;
+    line-height: 1.7;
+    font-weight: 500;
+  }
+
+  @media (min-width: 1024px) {
+    .type-display {
+      font-size: 52px;
+      line-height: 1.35;
+    }
+
+    .type-h1 {
+      font-size: 36px;
+      line-height: 1.45;
+    }
+
+    .type-h2 {
+      font-size: 28px;
+      line-height: 1.5;
+    }
+
+    .type-h3 {
+      font-size: 20px;
+      line-height: 1.6;
+    }
+
+    .type-body {
+      font-size: 16px;
+      line-height: 1.9;
+    }
+
+    .type-small {
+      font-size: 14px;
+      line-height: 1.8;
+    }
+  }
+
+  .price-nums {
+    font-variant-numeric: proportional-nums;
+    font-feature-settings: "tnum" 0;
+  }
+
+  /* Boutique button — cursor-origin organic petal bloom (60fps GPU transform, fine pointers only) */
+  .btn-boutique {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      transform 260ms var(--ease-out),
+      box-shadow 260ms var(--ease-out),
+      color 260ms var(--ease-out),
+      background-color 260ms var(--ease-out),
+      border-color 260ms var(--ease-out);
+  }
+
+  .btn-boutique:active:not(:disabled) {
+    transform: scale(0.97);
+    transition-duration: 100ms;
+  }
+
+  .btn-bloom-layer {
+    position: absolute;
+    pointer-events: none;
+    z-index: 0;
+    border-radius: 999px;
+    left: var(--btn-x, 50%);
+    top: var(--btn-y, 100%);
+    width: var(--btn-d, 260px);
+    height: var(--btn-d, 260px);
+    background-color: var(--btn-bloom-bg, transparent);
+    transform: translate(-50%, -50%) scale(0);
+    transition:
+      transform 480ms var(--ease-out),
+      opacity 220ms var(--ease-out);
+    will-change: transform;
+  }
+
+  .btn-icon {
+    transition: transform 260ms var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn-boutique:hover:not(:disabled) .btn-bloom-layer {
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .btn-boutique.btn-has-lift-shadow:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: var(--sh-1);
+    }
+
+    .btn-boutique:hover:not(:disabled) .btn-icon-dir {
+      transform: translateX(-3px);
+    }
+  }
+
+  /* Stepper vertical number roll */
+  @keyframes stepper-roll-up {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes stepper-roll-down {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .stepper-roll-up {
+    animation: stepper-roll-up var(--dur-2) var(--ease-out);
+  }
+
+  .stepper-roll-down {
+    animation: stepper-roll-down var(--dur-2) var(--ease-out);
+  }
+
+  /* Flat skeleton opacity pulse (zero gradient shimmer) */
+  @keyframes skeleton-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.52;
+    }
+  }
+
+  .skeleton-pulse {
+    animation: skeleton-pulse 1.5s var(--ease-in-out) infinite;
+  }
+
+  /* Modal & Sheet entry animations */
+  @keyframes dialog-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes popover-enter {
+    from {
+      opacity: 0;
+      transform: translateY(-4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes popover-enter-up {
+    from {
+      opacity: 0;
+      transform: translateY(4px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .popover-enter-anim {
+    animation: popover-enter 200ms var(--ease-out);
+  }
+
+  .popover-enter-up-anim {
+    animation: popover-enter-up 200ms var(--ease-out);
+  }
+
+  @keyframes sheet-bottom-enter {
+    from {
+      opacity: 0;
+      transform: translateY(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes sheet-right-enter {
+    from {
+      opacity: 0;
+      transform: translateX(36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  @keyframes sheet-left-enter {
+    from {
+      opacity: 0;
+      transform: translateX(-36px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+
+  dialog[open].dialog-panel-anim {
+    animation: dialog-enter var(--dur-2) var(--ease-out);
+  }
+
+  dialog[open].sheet-bottom-anim {
+    animation: sheet-bottom-enter var(--dur-3) var(--ease-out);
+  }
+
+  dialog[open].sheet-start-anim {
+    animation: sheet-right-enter var(--dur-3) var(--ease-out);
+  }
+
+  dialog[open].sheet-end-anim {
+    animation: sheet-left-enter var(--dur-3) var(--ease-out);
+  }
+
+  /* ProductCard & FlowerCard motion — fine pointers + keyboard focus-within only */
+  .product-card-shell {
+    border-color: var(--border);
+    transition:
+      transform 420ms var(--ease-out),
+      box-shadow 420ms var(--ease-out),
+      border-color 260ms var(--ease-out);
+  }
+
+  .product-card-shell:active {
+    transform: scale(0.98);
+    transition-duration: 100ms;
+  }
+
+  /* Compact card (cart / PDP suggestions) smooth desktop hover + focus-within */
+  .compact-card-shell {
+    border-color: var(--border);
+    transition:
+      transform 320ms var(--ease-out),
+      box-shadow 320ms var(--ease-out),
+      border-color 260ms var(--ease-out);
+  }
+
+  .compact-card-shell:active {
+    transform: scale(0.99);
+    transition-duration: 100ms;
+  }
+
+  .compact-card-thumb {
+    transition: transform 380ms var(--ease-out);
+  }
+
+  .compact-card-add {
+    background-color: var(--rose-100);
+    color: var(--rose-700);
+    transition:
+      background-color 260ms var(--ease-out),
+      color 260ms var(--ease-out),
+      transform 260ms var(--ease-out);
+  }
+
+  .product-card-img-primary,
+  .product-card-img-secondary,
+  .flower-card-img {
+    transition:
+      transform 420ms var(--ease-out),
+      opacity 420ms var(--ease-out);
+  }
+
+  .product-card-img-secondary {
+    opacity: 0;
+  }
+
+  .product-card-tray {
+    opacity: 0;
+    transform: translateY(14px);
+    pointer-events: none;
+    transition:
+      transform 420ms var(--ease-out),
+      opacity 300ms var(--ease-out);
+  }
+
+  .product-card-tray .tray-item {
+    opacity: 0;
+    transform: translateY(8px);
+    transition:
+      transform 360ms var(--ease-out),
+      opacity 260ms var(--ease-out);
+  }
+
+  .product-card-wishlist {
+    transition:
+      opacity 260ms var(--ease-out),
+      transform 300ms var(--ease-out),
+      color 200ms var(--ease-out),
+      border-color 200ms var(--ease-out);
+  }
+
+  .product-card-add-label {
+    max-width: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-inline-start: 0;
+    transition:
+      max-width 360ms var(--ease-out),
+      opacity 260ms var(--ease-out),
+      margin-inline-start 360ms var(--ease-out);
+  }
+
+  /* Reveal tray, crossfade & compact hover ONLY on fine-pointer hover or keyboard focus-within */
+  @media (hover: hover) and (pointer: fine) {
+    .product-card-shell:hover,
+    .product-card-shell:focus-within {
+      transform: translateY(-6px);
+      box-shadow: var(--sh-2);
+      border-color: var(--border-strong);
+    }
+
+    .product-card-shell:hover .product-card-img-primary,
+    .product-card-shell:focus-within .product-card-img-primary {
+      transform: scale(1.06);
+    }
+
+    .product-card-shell:hover .product-card-img-secondary,
+    .product-card-shell:focus-within .product-card-img-secondary {
+      opacity: 1;
+      transform: scale(1.06);
+    }
+
+    .product-card-shell:hover .flower-card-img,
+    .product-card-shell:focus-within .flower-card-img {
+      transform: scale(1.05) rotate(2deg);
+    }
+
+    .product-card-shell:hover .product-card-tray,
+    .product-card-shell:focus-within .product-card-tray {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    .product-card-shell:hover .product-card-tray .tray-item,
+    .product-card-shell:focus-within .product-card-tray .tray-item {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .product-card-shell:hover .product-card-tray .tray-stagger-1,
+    .product-card-shell:focus-within .product-card-tray .tray-stagger-1 {
+      transition-delay: 40ms;
+    }
+
+    .product-card-shell:hover .product-card-tray .tray-stagger-2,
+    .product-card-shell:focus-within .product-card-tray .tray-stagger-2 {
+      transition-delay: 80ms;
+    }
+
+    .product-card-shell:hover .product-card-tray .tray-stagger-3,
+    .product-card-shell:focus-within .product-card-tray .tray-stagger-3 {
+      transition-delay: 120ms;
+    }
+
+    .compact-card-shell:hover,
+    .compact-card-shell:focus-within {
+      transform: translateY(-3px);
+      box-shadow: var(--sh-2);
+      border-color: var(--border-strong);
+    }
+
+    .compact-card-shell:hover .compact-card-thumb,
+    .compact-card-shell:focus-within .compact-card-thumb {
+      transform: scale(1.06);
+    }
+
+    .compact-card-shell:hover .compact-card-add:not(:disabled),
+    .compact-card-shell:focus-within .compact-card-add:not(:disabled) {
+      background-color: var(--rose-600);
+      color: var(--bg);
+      transform: scale(1.06);
+    }
+  }
+
+  /* Desktop wishlist heart: hidden at rest unless saved, smoothly reveals on card hover/focus-within */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
+    .product-card-wishlist:not(.is-wishlisted) {
+      opacity: 0;
+      transform: translateX(-6px) scale(0.92);
+      pointer-events: none;
+    }
+
+    .product-card-shell:hover .product-card-wishlist,
+    .product-card-shell:focus-within .product-card-wishlist,
+    .product-card-wishlist.is-wishlisted {
+      opacity: 1;
+      transform: translateX(0) scale(1);
+      pointer-events: auto;
+    }
+  }
+
+  /* Expand add button pill label only on wide desktop (>=1280px) so tighter 1024-1279px cards never overflow */
+  @media (hover: hover) and (pointer: fine) and (min-width: 1280px) {
+    .product-card-shell:hover .product-card-add-expand:not(:disabled) .product-card-add-label,
+    .product-card-shell:focus-within .product-card-add-expand:not(:disabled) .product-card-add-label {
+      max-width: 112px;
+      opacity: 1;
+      margin-inline-start: 6px;
+    }
+  }
+
+  /* Hide wishlist heart completely on mobile/tablet (<1024px) and touch/coarse devices */
+  @media (max-width: 1023.98px), (hover: none), (pointer: coarse) {
+    .product-card-wishlist {
+      display: none !important;
+    }
+  }
+
+  /* Keep hover-only trays completely hidden on touch devices */
+  @media (hover: none), (pointer: coarse) {
+    .product-card-tray {
+      display: none;
+    }
+  }
+
+  /* Wishlist one-shot 5 flat petal burst (zero glow/gradient) */
+  @keyframes petal-burst {
+    0% {
+      opacity: 1;
+      transform: rotate(var(--petal-angle, 0deg)) translateY(-6px) scale(0.4);
+    }
+    70% {
+      opacity: 0.95;
+      transform: rotate(var(--petal-angle, 0deg)) translateY(-24px) scale(1);
+    }
+    100% {
+      opacity: 0;
+      transform: rotate(var(--petal-angle, 0deg)) translateY(-30px) scale(0.6);
+    }
+  }
+
+  .wishlist-petal {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 6px;
+    height: 9px;
+    margin-left: -3px;
+    margin-top: -4.5px;
+    border-radius: 999px 999px 999px 2px;
+    pointer-events: none;
+    animation: petal-burst 480ms var(--ease-out) forwards;
+  }
+
+  /* Native CSS scroll-snap rail */
+  .rail-track {
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hero one-shot arch & stagger entrance (opt-in motion only; visible statically under reduced motion) */
+  @keyframes hero-arch-in {
+    from {
+      opacity: 0;
+      clip-path: inset(10% 0 0 0 round var(--r-arch));
+    }
+    to {
+      opacity: 1;
+      clip-path: inset(0 0 0 0 round var(--r-arch));
+    }
+  }
+
+  @keyframes hero-stagger-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-arch-reveal {
+      animation: hero-arch-in 620ms var(--ease-out) both;
+    }
+
+    .hero-stagger-1 {
+      animation: hero-stagger-in 540ms var(--ease-out) 100ms both;
+    }
+
+    .hero-stagger-2 {
+      animation: hero-stagger-in 540ms var(--ease-out) 200ms both;
+    }
+  }
+
+  /* Occasion arch tile hover & keyboard focus-visible motion */
+  .occasion-tile-img,
+  .occasion-tile-label {
+    transition: transform var(--dur-3) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .occasion-tile:hover .occasion-tile-img,
+    .occasion-tile:focus-visible .occasion-tile-img {
+      transform: scale(1.06);
+    }
+
+    .occasion-tile:hover .occasion-tile-label,
+    .occasion-tile:focus-visible .occasion-tile-label {
+      transform: translateY(-3px);
+    }
+  }
+
+  .occasion-tile:focus-visible .occasion-tile-img {
+    transform: scale(1.06);
+  }
+
+  .occasion-tile:focus-visible .occasion-tile-label {
+    transform: translateY(-3px);
+  }
+
+  /* Storefront native <details> accordion (e.g. FAQ — progressive enhancement per MWG) */
+  .store-accordion summary {
+    list-style: none;
+  }
+
+  .store-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .store-accordion .store-accordion-chevron {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .store-accordion[open] .store-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .store-accordion::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .store-accordion:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .store-accordion::details-content {
+      transition:
+        block-size var(--dur-3) var(--ease-in-out),
+        content-visibility var(--dur-3) var(--ease-in-out),
+        display var(--dur-3) var(--ease-in-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  /* Footer mobile native <details> accordion (progressive enhancement per MWG) */
+  .footer-accordion summary {
+    list-style: none;
+  }
+
+  .footer-accordion summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .footer-accordion .footer-accordion-chevron {
+    transition: transform var(--dur-2) var(--ease-out);
+  }
+
+  .footer-accordion[open] .footer-accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .footer-accordion::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+  }
+
+  .footer-accordion:not([open])::details-content {
+    block-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .footer-accordion::details-content {
+      transition:
+        block-size var(--dur-3) var(--ease-in-out),
+        content-visibility var(--dur-3) var(--ease-in-out),
+        display var(--dur-3) var(--ease-in-out);
+      transition-behavior: allow-discrete;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .store-accordion .store-accordion-chevron,
+    .footer-accordion .footer-accordion-chevron,
+    .occasion-tile-img,
+    .occasion-tile-label {
+      transition: none;
+    }
+
+    .occasion-tile:hover .occasion-tile-img,
+    .occasion-tile:focus-visible .occasion-tile-img,
+    .occasion-tile:hover .occasion-tile-label,
+    .occasion-tile:focus-visible .occasion-tile-label {
+      transform: none;
+    }
+
+    .product-card-shell:hover,
+    .product-card-shell:focus-within,
+    .product-card-shell:active,
+    .product-card-shell:hover .product-card-img-primary,
+    .product-card-shell:focus-within .product-card-img-primary,
+    .product-card-shell:hover .product-card-img-secondary,
+    .product-card-shell:focus-within .product-card-img-secondary,
+    .product-card-shell:hover .flower-card-img,
+    .product-card-shell:focus-within .flower-card-img,
+    .compact-card-shell:hover,
+    .compact-card-shell:focus-within,
+    .compact-card-shell:active,
+    .compact-card-shell:hover .compact-card-thumb,
+    .compact-card-shell:focus-within .compact-card-thumb,
+    .compact-card-shell:hover .compact-card-add:not(:disabled),
+    .compact-card-shell:focus-within .compact-card-add:not(:disabled) {
+      transform: none;
+    }
+
+    .product-card-wishlist,
+    .product-card-wishlist:not(.is-wishlisted),
+    .product-card-shell:hover .product-card-wishlist,
+    .product-card-shell:focus-within .product-card-wishlist,
+    .product-card-wishlist.is-wishlisted {
+      transform: none;
+      transition: opacity 140ms ease;
+    }
+
+    .product-card-tray,
+    .product-card-tray .tray-item {
+      transform: none;
+      transition: opacity 140ms ease;
+    }
+
+    .wishlist-petal {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .btn-boutique:hover:not(:disabled),
+    .btn-boutique:active:not(:disabled) {
+      transform: none;
+    }
+
+    .btn-bloom-layer {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+      transition: opacity 140ms ease;
+    }
+
+    .btn-boutique:hover:not(:disabled) .btn-bloom-layer {
+      opacity: 1;
+    }
+
+    .btn-boutique:hover:not(:disabled) .btn-icon-dir {
+      transform: none;
+    }
+
+    dialog[open].dialog-panel-anim,
+    dialog[open].sheet-bottom-anim,
+    dialog[open].sheet-start-anim,
+    dialog[open].sheet-end-anim,
+    .popover-enter-anim,
+    .popover-enter-up-anim,
+    .stepper-roll-up,
+    .stepper-roll-down {
+      animation: none;
+    }
+  }
+}
